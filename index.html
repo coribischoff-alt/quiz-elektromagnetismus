@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Elektromagnetismus</title>
+<meta name="claude:search" content="Interaktives Selbsttest-Quiz mit 21 Multiple-Choice-Fragen zum Elektromagnetismus für den Physikunterricht: Magnetfeld von Leiter und Spule, Eisenkern, Elementarmagnete, elektrische Klingel und Elektromotor an Gleich- und Wechselstrom. Nach jeder Antwort gibt es sofort eine Erklärung, am Ende den Punktestand. Gestaltet mit einer gezeichneten Spule mit Eisenkern, die mit jeder richtigen Antwort mehr Büroklammern anzieht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, Schüler am Handy, klar und freundlich
+   IDEA ein Elektromagnet auf dem Experimentiertisch: Spule aus Kupferdraht, die mit jeder richtigen Antwort mehr Büroklammern anzieht
+   PICTURE Spule mit Eisenkern, N rot / S grün, Feldlinien, hängende Büroklammern = Punktestand
+   COLOUR weißer Grund, Kupfer #b4561f, Polrot #d7263d, Polgrün #1f8a4c; Nacht #10151c
+   TYPE Lexend 700 + Lexend
+   LAYOUT Titel oben, Bild als Band, darunter die Fragekarte in einer Spalte; am Handy gleiche Reihenfolge */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10151c);--ink:light-dark(#16202b,#eef2f6);--mute:light-dark(#566270,#a7b3c0);--card:light-dark(#f6f3ef,#19212b);--line:light-dark(#e2dcd4,#2c3643);--cu:light-dark(#b4561f,#e08a4f);--n:#d7263d;--s:#1f8a4c;--ok:light-dark(#1f8a4c,#4cc985);--bad:light-dark(#c3283c,#ff7a8a);--okbg:light-dark(#e6f5ec,#123222);--badbg:light-dark(#fbe9eb,#3a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(16px,4vw) 48px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 12px;font-size:15px}
+.fig{position:relative;height:clamp(150px,30vw,210px);margin:0 -4px 8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.bar{display:flex;gap:3px;margin:4px 0 18px}
+.bar i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.bar i.r{background:var(--ok)}.bar i.f{background:var(--bad)}.bar i.c{background:var(--cu)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,28px)}
+.q{font-size:clamp(19px,4.2vw,23px);font-weight:600;line-height:1.3;margin:0 0 16px}
+.tag{display:inline-block;font-size:13px;color:var(--cu);font-weight:600;margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--cu)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:14px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb strong{display:block;margin-bottom:2px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 22px;min-height:48px;background:var(--cu);color:#fff;cursor:pointer;margin-top:16px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.big{font-size:clamp(52px,14vw,80px);font-weight:700;line-height:1;margin:6px 0}
+.grade{font-size:20px;font-weight:600;margin:0 0 8px}
+.rev{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.rev li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.rev .a{color:var(--ok);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.clip{transition:transform .5s ease,opacity .5s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Quiz Elektromagnetismus</h1>
+  <p class="sub">21 Fragen · Tippe die richtige Antwort an. Jede richtige Antwort hängt eine Büroklammer an den Magneten.</p>
+  <div class="fig"><svg id="pic" aria-label="Elektromagnet mit angezogenen Büroklammern" role="img"></svg></div>
+  <div class="bar" id="bar"></div>
+  <main id="app"></main>
+</div>
+<script>
+{
+const Q=[
+["Ørsted-Versuch","Was zeigt der Versuch von Ørsted?",["Ein stromdurchflossener Leiter ist von einem Magnetfeld umgeben.","Der Draht wird durch den Stromfluss selbst zum Dauermagneten.","Die Kompassnadel wird von der elektrischen Ladung im Draht angezogen.","Nur Leiter aus Eisen erzeugen beim Stromfluss ein Magnetfeld."],"Die Nadel schlägt nur aus, solange Strom fließt, auch bei einem Kupferdraht. Der Strom selbst erzeugt das Magnetfeld."],
+["Magnetfeld am Leiter","Wie verlaufen die Feldlinien um einen geraden, stromdurchflossenen Leiter?",["In konzentrischen Kreisen um den Leiter, senkrecht zum Draht.","Parallel zum Leiter, in Richtung des Stroms.","Entlang des Drahtes vom Pluspol zum Minuspol.","Strahlenförmig vom Leiter weg, wie bei einer elektrischen Ladung."],"Die Feldlinien sind geschlossene Kreise, deren Mittelpunkt der Leiter ist."],
+["Stromrichtung","Ein Kompass liegt unter einem Draht. Du kehrst die Stromrichtung um. Was beobachtest du?",["Die Nadel schlägt zur anderen Seite aus.","Die Nadel schlägt zur gleichen Seite aus, nur schwächer.","Die Nadel schlägt nicht mehr aus, weil sich die Felder aufheben.","Die Nadel schlägt gleich aus, denn die Richtung hängt nur von der Spannung ab."],"Mit der Stromrichtung kehrt sich auch die Richtung des Magnetfelds um."],
+["Elektrische Klingel","Welches Bauteil sorgt bei der elektrischen Klingel dafür, dass der Klöppel immer wieder schlägt?",["Der Unterbrecherkontakt, der den Stromkreis am Anker öffnet und schließt.","Die Blattfeder, die den Klöppel auch ohne Strom weiterschwingen lässt.","Der Taster, der beim Gedrückthalten selbstständig ein- und ausschaltet.","Der Elektromagnet, der von selbst ständig seine Pole wechselt."],"Wird der Anker angezogen, öffnet sich der Kontakt, der Magnet wird stromlos und der Anker federt zurück. Dann schließt der Kontakt wieder und alles beginnt von vorn."],
+["Spule","Das Magnetfeld einer stromdurchflossenen Spule ähnelt dem …",["… eines Stabmagneten, mit den Polen an den Spulenenden.","… eines Hufeisenmagneten, mit beiden Polen am selben Ende.","… eines geraden Leiters, mit Kreisen um jede Windung, aber ohne Pole.","… eines Stabmagneten, aber mit beiden Polen in der Spulenmitte."],"Eine Spule hat wie ein Stabmagnet an einem Ende den Nordpol und am anderen den Südpol."],
+["Spule","Wie verlaufen die Feldlinien im Inneren einer langen Spule?",["Parallel und gleichmäßig dicht, das Feld ist dort homogen.","Kreisförmig um jeden einzelnen Draht, wie beim geraden Leiter.","Parallel, aber zur Spulenmitte hin immer weniger dicht.","Im Inneren gibt es kein Feld, es entsteht nur außen an den Enden."],"Die Felder der einzelnen Windungen überlagern sich. Im Inneren entsteht ein nahezu homogenes Feld."],
+["Pole der Spule","Wovon hängt ab, an welchem Ende der Spule der Nordpol liegt?",["Von der Stromrichtung und dem Wickelsinn der Spule.","Von der Windungszahl und der Stromstärke.","Nur davon, an welchem Ende der Pluspol angeschlossen ist.","Vom Material des Eisenkerns."],"Polst du den Strom um oder wickelst du andersherum, tauschen Nord- und Südpol die Seiten."],
+["Eisenkern","Warum verstärkt ein Eisenkern den Elektromagneten?",["Die Elementarmagnete im Eisen richten sich im Spulenfeld aus und verstärken es.","Eisen leitet den Strom besser als Luft, dadurch fließt mehr Strom.","Eisen speichert die Energie des Stroms und gibt sie als Magnetfeld ab.","Eisen bündelt die Spannung im Inneren der Spule."],"Die ausgerichteten Elementarmagnete addieren ihr Feld zum Feld der Spule. Der Strom fließt nur im Draht, nicht im Kern."],
+["Elementarmagnete","Wie liegen die Elementarmagnete in unmagnetisiertem Eisen?",["Ungeordnet, ihre Wirkungen heben sich nach außen auf.","Geordnet, aber zu schwach, um eine Wirkung zu zeigen.","Es gibt keine, sie entstehen erst durch den Strom.","Abwechselnd ausgerichtet, immer Nordpol neben Nordpol."],"Ungeordnet heben sich ihre Wirkungen gegenseitig auf. Erst geordnet wirkt das Eisen als Magnet."],
+["Elektromotor","Welche Aufgabe hat der Kommutator (Stromwender) beim Gleichstrommotor?",["Er polt den Strom im Rotor nach jeder halben Umdrehung um.","Er polt den Strom im Stator nach jeder halben Umdrehung um.","Er führt dem Rotor Strom zu, ohne dessen Richtung zu ändern.","Er kehrt die Drehrichtung des Rotors nach jeder Umdrehung um."],"Durch das Umpolen wechseln die Pole des Rotors immer im richtigen Moment. So wird er vom Stator weitergezogen, statt stehen zu bleiben."],
+["Stärke","Du verdoppelst die Windungszahl, die Stromstärke bleibt gleich. Was passiert?",["Der Magnet wird stärker, weil sich die Felder der Windungen addieren.","Der Magnet wird schwächer, weil der längere Draht mehr Widerstand hat.","Die Stärke bleibt gleich, weil die Stromstärke gleich bleibt.","Der Magnet wird stärker, weil durch mehr Windungen mehr Strom fließt."],"Bei gleicher Stromstärke trägt jede Windung ihr Feld bei. Mehr Windungen ergeben ein stärkeres Feld."],
+["Stärke","Was passiert, wenn du die Stromstärke in der Spule erhöhst?",["Der Magnet wird stärker, die Pole bleiben, wo sie sind.","Der Magnet wird stärker und Nord- und Südpol tauschen.","Die Stärke bleibt gleich, nur die Spule wird wärmer.","Der Magnet wird nur stärker, wenn ein Eisenkern darin steckt."],"Je größer die Stromstärke, desto stärker das Feld, auch ohne Eisenkern. Die Pole hängen von der Richtung ab, nicht von der Stärke."],
+["Stärke","Welche Größe hat keinen Einfluss auf die Stärke eines Elektromagneten?",["Die Stromrichtung.","Die Windungszahl.","Die Stromstärke.","Das Material des Kerns."],"Die Stromrichtung bestimmt nur, wo Nord- und Südpol liegen, nicht wie stark der Magnet ist."],
+["Vorteile","Was ist der größte Vorteil eines Elektromagneten gegenüber einem Dauermagneten?",["Er lässt sich ein- und ausschalten und in der Stärke regeln.","Er zieht auch Aluminium und Kupfer an.","Er behält seinen Magnetismus nach dem Abschalten dauerhaft.","Er braucht für ein starkes Feld keinen Eisenkern."],"Genau deshalb nutzt man Elektromagnete in Klingeln, Motoren und Kränen."],
+["Elektrische Klingel","Warum besteht der Anker der elektrischen Klingel aus Eisen?",["Weil Eisen angezogen und nach dem Abschalten wieder losgelassen wird.","Weil Eisen den Strom zum Klöppel besser leitet als andere Metalle.","Weil der Anker selbst ein Dauermagnet sein muss.","Weil Eisen schwerer ist und so lauter auf die Glocke schlägt."],"Weicheisen wird vom Elektromagneten angezogen und verliert seinen Magnetismus sofort wieder, wenn der Strom unterbrochen ist. Nur so kann der Anker zurückfedern."],
+["Elektromotor","Warum dreht sich beim Gleichstrommotor der Rotor im Stator?",["Die Pole des Rotors werden von den Polen des Stators angezogen und abgestoßen.","Der Stator zieht den Rotor im Kreis, der Rotor selbst ist unmagnetisch.","Die Bürsten drücken auf den Kommutator und schieben den Rotor an.","Gleichnamige Pole von Rotor und Stator ziehen sich an."],"Der Rotor ist ein Elektromagnet, der Stator ist der feststehende Feldmagnet. Ungleichnamige Pole ziehen sich an, gleichnamige stoßen sich ab. Das treibt die Drehung an."],
+["Elektrische Klingel","Was passiert bei der Klingel, wenn der Anker vom Elektromagneten angezogen wird?",["Der Kontakt öffnet sich, der Magnet wird stromlos und der Anker federt zurück.","Der Strom wird stärker, damit der Klöppel fester schlägt.","Der Magnet polt um und stößt den Anker wieder ab.","Der Anker bleibt hängen, bis man den Taster loslässt."],"Dieses ständige Öffnen und Schließen heißt Selbstunterbrechung (Wagnerscher Hammer)."],
+["Elektromotor","Wie kannst du die Drehrichtung eines Gleichstrommotors mit Dauermagnet-Stator umkehren?",["Die Anschlüsse an der Spannungsquelle vertauschen.","Die Spannung erhöhen.","Den Kommutator entfernen.","Eine zweite Batterie in Reihe dazuschalten."],"Mit der Stromrichtung kehren sich die Pole des Rotors um. Der Stator bleibt gleich, also dreht sich der Rotor andersherum."],
+["Pole","Zwei Spulen hängen nebeneinander, ihre Nordpole stehen sich gegenüber. Du polst den Strom in einer Spule um. Was passiert?",["Sie ziehen sich jetzt an, statt sich abzustoßen.","Sie stoßen sich jetzt stärker ab.","Sie stoßen sich weiter ab, weil die Windungen gleich bleiben.","Sie beeinflussen sich nicht mehr."],"Durch das Umpolen wird aus dem Nordpol ein Südpol. Ungleichnamige Pole ziehen sich an."],
+["Wechselstrom","Du schließt einen Gleichstrommotor mit Dauermagnet-Stator an Wechselstrom (50 Hz) an. Was macht der Rotor?",["Er dreht sich nicht, sondern brummt und zittert auf der Stelle.","Er dreht sich normal, weil der Kommutator den Wechselstrom ausgleicht.","Er dreht sich doppelt so schnell, weil der Strom öfter umgepolt wird.","Er ändert nach jeder Umdrehung seine Drehrichtung."],"Beim Wechselstrom wechseln die Pole des Rotors 100-mal pro Sekunde, unabhängig von seiner Stellung zum Stator. Er wird so schnell hin und her gezogen, dass er sich nicht drehen kann. Motoren, bei denen auch der Stator ein Elektromagnet ist (Universalmotor), laufen dagegen auch mit Wechselstrom, weil Stator und Rotor gleichzeitig umpolen."],
+["Transfer","Dein Elektromagnet hebt die Last nicht. Das Netzgerät ist schon am Maximum. Was hilft?",["Mehr Windungen wickeln und einen Eisenkern einsetzen.","Einen dünneren Draht mit gleicher Windungszahl verwenden.","Einen Kupferkern einsetzen, weil Kupfer den Strom gut leitet.","Die Windungen weiter auseinanderziehen, damit die Spule länger wird."],"Bei gleicher Stromstärke kannst du den Magneten nur über mehr Windungen und einen Eisenkern verstärken."]
+];
+const app=document.getElementById('app'),bar=document.getElementById('bar'),pic=document.getElementById('pic');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st;
+const fresh=()=>({i:0,res:[],order:Q.map(q=>shuffle([0,1,2,3])),pick:null,started:false});
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+const score=()=>st.res.filter(Boolean).length;
+function grade(p){return p>=95?1:p>=82?2:p>=67?3:p>=50?4:p>=25?5:6}
+function drawBar(){bar.innerHTML=Q.map((_,k)=>{const r=st.res[k];return '<i class="'+(r===true?'r':r===false?'f':k===st.i&&st.started?'c':'')+'"></i>'}).join('')}
+function drawPic(){
+  const W=pic.clientWidth,H=pic.clientHeight;if(!W)return;
+  const cx=W/2,cw=Math.min(W*.62,420),ch=Math.min(H*.36,70),x0=cx-cw/2,y0=12,turns=14;
+  let s='<defs><linearGradient id="fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset="1" stop-color="#5d6670"/></linearGradient><linearGradient id="cu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e59a5c"/><stop offset="1" stop-color="#8f3f12"/></linearGradient></defs>';
+  const n=score();
+  // field lines
+  for(let k=1;k<=3;k++){const ry=ch/2+k*14;s+='<ellipse cx="'+cx+'" cy="'+(y0+ch/2)+'" rx="'+(cw/2+k*22)+'" ry="'+ry+'" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 6"/>'}
+  // core
+  s+='<rect x="'+(x0-18)+'" y="'+(y0+ch*.22)+'" width="'+(cw+36)+'" height="'+(ch*.56)+'" rx="4" fill="url(#fe)"/>';
+  // coil
+  for(let k=0;k<turns;k++){const x=x0+8+k*(cw-16)/(turns-1);s+='<rect x="'+(x-5)+'" y="'+y0+'" width="10" height="'+ch+'" rx="5" fill="url(#cu)" stroke="#6e300c" stroke-width=".8"/>'}
+  // poles
+  s+='<rect x="'+(x0-44)+'" y="'+(y0+ch*.12)+'" width="26" height="'+(ch*.76)+'" rx="4" fill="var(--n)"/><text x="'+(x0-31)+'" y="'+(y0+ch/2+6)+'" text-anchor="middle" font-weight="700" font-size="16" fill="#fff">N</text>';
+  s+='<rect x="'+(x0+cw+18)+'" y="'+(y0+ch*.12)+'" width="26" height="'+(ch*.76)+'" rx="4" fill="var(--s)"/><text x="'+(x0+cw+31)+'" y="'+(y0+ch/2+6)+'" text-anchor="middle" font-weight="700" font-size="16" fill="#fff">S</text>';
+  // paper clips hanging under core
+  const by=y0+ch+4,span=cw+40,gap=span/Q.length;
+  for(let k=0;k<Q.length;k++){const x=x0-20+gap*(k+.5),on=k<n,len=Math.min(H-by-6,46);
+    const ty=on?0:len*.5,op=on?1:.18;
+    s+='<g class="clip" style="transform:translateY('+ty+'px);opacity:'+op+'"><rect x="'+(x-4)+'" y="'+by+'" width="8" height="'+len+'" rx="4" fill="none" stroke="'+(on?'var(--cu)':'var(--mute)')+'" stroke-width="2"/><rect x="'+(x-1.6)+'" y="'+(by+5)+'" width="3.2" height="'+(len-14)+'" rx="1.6" fill="none" stroke="'+(on?'var(--cu)':'var(--mute)')+'" stroke-width="1.6"/></g>'}
+  pic.innerHTML=s;
+}
+const ro=new ResizeObserver(drawPic);ro.observe(pic);
+function startView(){
+  app.innerHTML='<div class="card"><p class="q">Bereit? Beantworte alle 21 Fragen allein und ohne Hilfsmittel.</p><p style="margin:0">Nach jeder Antwort siehst du sofort, ob sie richtig war, und bekommst eine kurze Erklärung. Am Ende siehst du deinen Punktestand.</p><button class="btn" id="go">Quiz starten</button></div>';
+  document.getElementById('go').onclick=()=>{st.started=true;render()};
+}
+function qView(){
+  const k=st.i,q=Q[k],ord=st.order[k],L='ABCD';
+  let h='<div class="meta"><span>Frage '+(k+1)+' von '+Q.length+'</span><span>'+score()+' Punkte</span></div><div class="card"><span class="tag">'+esc(q[0])+'</span><p class="q">'+esc(q[1])+'</p><div class="opts">';
+  h+=ord.map((o,j)=>{let c='';if(st.pick!==null){if(o===0)c=' ok';else if(o===st.pick)c=' bad'}return '<button class="opt'+c+'" data-o="'+o+'" '+(st.pick!==null?'disabled':'')+'><b>'+L[j]+'</b><span>'+esc(q[2][o])+'</span></button>'}).join('');
+  h+='</div>';
+  if(st.pick!==null){const r=st.pick===0;h+='<div class="fb '+(r?'ok':'bad')+'"><strong>'+(r?'Richtig!':'Leider falsch.')+'</strong>'+esc(q[3])+'</div><button class="btn" id="nx">'+(k<Q.length-1?'Nächste Frage':'Zum Ergebnis')+'</button>'}
+  app.innerHTML=h+'</div>';
+  app.querySelectorAll('.opt:not(:disabled)').forEach(b=>b.onclick=()=>{st.pick=+b.dataset.o;st.res[k]=st.pick===0;render();document.getElementById('nx')?.focus()});
+  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{st.i++;st.pick=null;render();window.scrollTo({top:0,behavior:'smooth'})};
+}
+function endView(){
+  const n=score(),p=Math.round(n/Q.length*100),wrong=Q.map((q,k)=>[q,k]).filter(([,k])=>!st.res[k]);
+  let h='<div class="card"><span class="tag">Dein Ergebnis</span><div class="big">'+n+' / '+Q.length+'</div><p class="grade">'+p+' % · Note '+grade(p)+'</p><p style="margin:0">'+(n>=19?'Stark! Du hast den Elektromagnetismus richtig gut verstanden.':n>=14?'Gut gemacht! Schau dir die Fragen unten noch einmal an.':'Lies die Erklärungen unten genau und versuche es dann noch einmal.')+'</p>';
+  if(wrong.length)h+='<ul class="rev">'+wrong.map(([q,k])=>'<li><strong>Frage '+(k+1)+':</strong> '+esc(q[1])+'<br><span class="a">Richtig: '+esc(q[2][0])+'</span><br>'+esc(q[3])+'</li>').join('')+'</ul>';
+  h+='<p class="note">Zeige dieses Ergebnis deiner Lehrkraft.</p><button class="btn alt" id="again">Noch einmal</button></div>';
+  app.innerHTML=h;
+  document.getElementById('again').onclick=()=>{st=fresh();st.started=true;render()};
+}
+function render(){drawBar();drawPic();if(!st.started)startView();else if(st.i<Q.length)qView();else endView();}
+try{window.claude?.hot?.snapshot?.(()=>st)}catch(e){}
+const boot=d=>{st=(d&&d.order&&d.res)?d:fresh();render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
